@@ -55,5 +55,5 @@ Broken rules give 409; invalid input gives 422; missing items give 404.
 
 ## Files
 - `main.py` - the whole API, five sections: settings, storage, models, helpers, endpoints
-- `check_judge.py` - automatic test checklist
+- `check_movie_catalogue.py` - automatic test checklist
 - `requirements.txt`, `.gitignore`
