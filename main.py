@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 app = FastAPI(title="Movie Catalogue & Recommender")
 
 # ============================================================
-# 1 · SETTINGS  (rules live in one place)
+# 1 · SETTINGS 
 # ============================================================
 MAX_WATCHLIST = 5          # a user can keep at most 5 movies on the watchlist
 VALID_ROLES = ("admin", "user")
@@ -66,7 +66,7 @@ users = load_data(USERS_FILE, STARTER_USERS)
 watchlist = load_data(WATCH_FILE, [])      # items: {id, user_id, movie_id}
 
 # ============================================================
-# 3 · MODELS  (In = what callers send, Out = what we reply)
+# 3 · MODELS  (In = callers send, Out = our reply)
 # ============================================================
 class MovieIn(BaseModel):
     title: str = Field(..., min_length=1, max_length=100)
@@ -153,8 +153,6 @@ def find_watch_item(item_id):
 # ============================================================
 # 5 · ENDPOINTS
 # ============================================================
-# Every endpoint that changes data: 1) check role  2) 404 checks  3) 409 rules (stop at first)
-# 4) change data + save_data(...)  5) reply with the right status code.
 
 # ---------- Catalogue ----------
 @app.get("/health")
@@ -259,7 +257,7 @@ def add_user(body: UserIn, x_role: Optional[str] = Header(None)):
     save_data(USERS_FILE, users)  # Save the updated users list to the data file
     return user  # Return the newly created user (201 Created)
 
-############# NEW ENDPOINTS START ###############
+############# NES ###############
 # View a user's profile
 @app.get("/users/{user_id}", response_model=UserOut)
 def get_user(user_id: int, x_role: Optional[str] = Header(None)):
@@ -291,7 +289,7 @@ def delete_user(user_id: int, x_role: Optional[str] = Header(None)):
     save_data(WATCH_FILE, watchlist)
     save_data(USERS_FILE, users)
     return Response(status_code=204)
-############# NEW ENDPOINTS END ###############
+############# NEE ###############
 
 #make it so that a user can add movies via title+year as well since that's unique
 # =ENDPOINT 10 START
