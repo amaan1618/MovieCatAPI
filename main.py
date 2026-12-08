@@ -336,13 +336,14 @@ def remove_from_watchlist(item_id: int, x_role: Optional[str] = Header(None)):
 
 
 # ---------- Report ----------
-#add mood and language stats as well
 @app.get("/stats")
 def stats(x_role: Optional[str] = Header(None)):
     check_role(x_role, ["admin"])
     per_genre = {}
+    per_language = {}
     for m in movies:
         per_genre[m["genre"]] = per_genre.get(m["genre"], 0) + 1 #starts genre counting dict to count movies in all genres
+        per_language[m["language"]] = per_language.get(m["language"], 0) + 1 #starts language counting dict to count movies in all languages
     counts = {}
     for w in watchlist:
         counts[w["movie_id"]] = counts.get(w["movie_id"], 0) + 1 #counts how many times a movie appears in all users watchlist w={id,user_id,movie_id}
@@ -353,6 +354,7 @@ def stats(x_role: Optional[str] = Header(None)):
         "total_users": len(users),
         "total_watchlist_items": len(watchlist),
         "movies_per_genre": per_genre,
+        "movies_per_language": per_language,
         "average_rating": avg,
         "most_watchlisted_movie_id": top,
     }
