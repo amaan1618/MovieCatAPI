@@ -27,20 +27,24 @@ USERS_FILE = "users.json"
 WATCH_FILE = "watchlist.json"
 
 STARTER_MOVIES = [
-    {"id": 1, "title": "Inception", "year": 2010, "genre": "sci-fi", "mood": "intense", "duration": 148, "language": "English", "rating": 8.8},
-    {"id": 2, "title": "3 Idiots", "year": 2009, "genre": "comedy", "mood": "light", "duration": 170, "language": "Hindi", "rating": 8.4},
-    {"id": 3, "title": "The Shawshank Redemption", "year": 1994, "genre": "drama", "mood": "thoughtful", "duration": 142, "language": "English", "rating": 9.3},
-    {"id": 4, "title": "Interstellar", "year": 2014, "genre": "sci-fi", "mood": "thoughtful", "duration": 169, "language": "English", "rating": 8.7},
-    {"id": 5, "title": "Kantara", "year": 2022, "genre": "action", "mood": "intense", "duration": 148, "language": "Kannada", "rating": 8.2},
-    {"id": 6, "title": "Kal Ho Naa Ho", "year": 2003, "genre": "romance", "mood": "light", "duration": 186, "language": "Hindi", "rating": 7.9},
-    {"id": 7, "title": "The Dark Knight", "year": 2008, "genre": "action", "mood": "intense", "duration": 152, "language": "English", "rating": 9.0},
-    {"id": 8, "title": "Paddington 2", "year": 2017, "genre": "comedy", "mood": "light", "duration": 103, "language": "English", "rating": 7.8},
+    {"id": 1, "title": "Inception", "year": 2010, "genre": "sci-fi", "duration": 148, "language": "English", "rating": 8.8},
+    {"id": 2, "title": "3 Idiots", "year": 2009, "genre": "comedy", "duration": 170, "language": "Hindi", "rating": 8.4},
+    {"id": 3, "title": "The Shawshank Redemption", "year": 1994, "genre": "drama", "duration": 142, "language": "English", "rating": 9.3},
+    {"id": 4, "title": "Interstellar", "year": 2014, "genre": "sci-fi", "duration": 169, "language": "English", "rating": 8.7},
+    {"id": 5, "title": "Kantara", "year": 2022, "genre": "action", "duration": 148, "language": "Kannada", "rating": 8.2},
+    {"id": 6, "title": "Kal Ho Naa Ho", "year": 2003, "genre": "romance", "duration": 186, "language": "Hindi", "rating": 7.9},
+    {"id": 7, "title": "The Dark Knight", "year": 2008, "genre": "action", "duration": 152, "language": "English", "rating": 9.0},
+    {"id": 8, "title": "Paddington 2", "year": 2017, "genre": "comedy", "duration": 103, "language": "English", "rating": 7.8},
 ]
 STARTER_USERS = [
     {"id": 1, "name": "Asha Rao", "email": "asha@example.com"},
     {"id": 2, "name": "Ravi Kumar", "email": "ravi@example.com"},
 ]
-
+STARTER_WATCHLIST = [
+    {"id": 1, "user_id": 1, "movie_id": 1},
+    {"id": 2, "user_id": 1, "movie_id": 2},
+    {"id": 3, "user_id": 1, "movie_id": 3},
+]
 
 def save_data(path, data):
     with open(path, "w") as f:
@@ -63,7 +67,7 @@ def load_data(path, starter):
 
 movies = load_data(MOVIES_FILE, STARTER_MOVIES)
 users = load_data(USERS_FILE, STARTER_USERS)
-watchlist = load_data(WATCH_FILE, [])      # items: {id, user_id, movie_id}
+watchlist = load_data(WATCH_FILE, STARTER_WATCHLIST)      # items: {id, user_id, movie_id}
 
 # ============================================================
 # 3 · MODELS  (In = callers send, Out = our reply)
@@ -72,7 +76,6 @@ class MovieIn(BaseModel):
     title: str = Field(..., min_length=1, max_length=100)
     year: int = Field(..., ge=1888, le=2100)
     genre: str = Field(..., min_length=1)
-    mood: str = Field(..., min_length=1)            # light / intense / thoughtful
     duration: int = Field(..., gt=0, le=600)        # minutes
     language: str = Field(..., min_length=1)
     rating: float = Field(0, ge=0, le=10)
@@ -82,7 +85,6 @@ class MovieUpdate(BaseModel):                        # every field optional for 
     title: Optional[str] = Field(None, min_length=1, max_length=100)
     year: Optional[int] = Field(None, ge=1888, le=2100)
     genre: Optional[str] = Field(None, min_length=1)
-    mood: Optional[str] = Field(None, min_length=1)
     duration: Optional[int] = Field(None, gt=0, le=600)
     language: Optional[str] = Field(None, min_length=1)
     rating: Optional[float] = Field(None, ge=0, le=10)
