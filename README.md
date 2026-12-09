@@ -32,7 +32,9 @@ The role header is a placeholder for real login/security, so it is not secure on
 | PATCH | `/users/{id}` | user, admin | change name and/or email |
 | DELETE | `/users/{id}` | admin | also removes that user's watchlist items |
 | GET | `/users/{id}/watchlist` | user, admin | |
+| GET | `/watchlist` | admin | body: `user_id`, `movie_id` |
 | POST | `/watchlist` | user, admin | body: `user_id`, `movie_id` |
+| DELETE | `/watchlist/movie/{movie_id}` | admin | |
 | DELETE | `/watchlist/{item_id}` | user, admin | |
 | GET | `/stats` | admin | totals, movies per genre, average rating, most watchlisted movie |
 
