@@ -21,7 +21,7 @@ The role header is a placeholder for real login/security, so it is not secure on
 | Method | Path | Role | Notes |
 |---|---|---|---|
 | GET | `/health` | | server check |
-| GET | `/movies` | user, admin | filters: `?genre=`, `?title=` (partial match), `?min_rating=` |
+| GET | `/movies` | user, admin | filters: `?genre=`, `?title=` (partial match), `?language=`, `?duration=`, `?min_rating=` |
 | GET | `/movies/{id}` | user, admin | |
 | POST | `/movies` | admin | |
 | PATCH | `/movies/{id}` | admin | send only the fields to change |
