@@ -14,7 +14,7 @@ The first start creates `movies.json`, `users.json` and `watchlist.json` next to
 ## Roles
 Send a header `X-Role: admin` or `X-Role: user` (in /docs, type it into the `x-role` box).
 No header or an unknown role gives 401; a known role that is not allowed gives 403.
-`GET /health`, `GET /movies` and `GET /movies/{id}` need no role.
+`GET /health` needs no role.
 The role header is a placeholder for real login/security, so it is not secure on its own.
 
 ## Endpoints (15 in total)
