@@ -151,6 +151,8 @@ def find_watch_item(item_id):
             return w
     raise HTTPException(status_code=404, detail="Watchlist item not found")
 
+def todo():
+    pass
 
 # ============================================================
 # 5 · ENDPOINTS
@@ -161,17 +163,25 @@ def find_watch_item(item_id):
 def health():
     return {"status": "ok"}
 
-#add queries for mood,language and duration as well
 @app.get("/movies", response_model=list[MovieOut])
-def list_movies(genre: Optional[str] = None, title: Optional[str] = None,
-                min_rating: float = Query(0, ge=0, le=10), mood: Optional[str] = None,
-                language: Optional[str] = None, duration: Optional[int] = None, x_role: Optional[str] = Header(None)):
-    check_role(x_role, ["user","admin"])
+def list_movies(
+    genre: Optional[str] = None,
+    title: Optional[str] = None,
+    min_rating: float = Query(0, ge=0, le=10),
+    language: Optional[str] = None,
+    duration: Optional[int] = Query(None, gt=0),  # max duration in minutes
+    x_role: Optional[str] = Header(None),
+):
+    check_role(x_role, ["user", "admin"])
     results = []
     for m in movies:
-        if title is not None and title.lower() not in m["title"].lower():  # partial, case-insensitive match
+        if title is not None and title.lower() not in m["title"].lower():  # partial, case-insensitive
             continue
         if genre is not None and m["genre"].lower() != genre.lower():
+            continue
+        if language is not None and m["language"].lower() != language.lower():
+            continue
+        if duration is not None and m["duration"] > duration:  # "at most N minutes"
             continue
         if m["rating"] < min_rating:
             continue
@@ -202,7 +212,7 @@ def update_movie(movie_id: int, body: MovieUpdate, x_role: Optional[str] = Heade
     check_role(x_role, ["admin"])
     movie = find_movie(movie_id) #returns the movie object, if not found raises exception 404
 
-    changes = body.model_dump(exclude_unset=True) #exclude_unset=True only includes the fields in which changes are being made ie what the user gave
+    changes = {k: v for k, v in body.model_dump(exclude_unset=True).items() if v is not None} #exclude_unset=True only includes the fields in which changes are being made ie what the user gave, the comprehension only takes those items which are not None
     new_title = changes.get("title", movie["title"]) #get title after update (if not in changes then it remains as the previous one)
     new_year = changes.get("year", movie["year"]) #get year after update (if not changes then it remains as the previous one)
 
@@ -259,7 +269,6 @@ def add_user(body: UserIn, x_role: Optional[str] = Header(None)):
     save_data(USERS_FILE, users)  # Save the updated users list to the data file
     return user  # Return the newly created user (201 Created)
 
-############# NES ###############
 # View a user's profile
 @app.get("/users/{user_id}", response_model=UserOut)
 def get_user(user_id: int, x_role: Optional[str] = Header(None)):
@@ -272,7 +281,7 @@ def get_user(user_id: int, x_role: Optional[str] = Header(None)):
 def update_user(user_id: int, body: UserUpdate, x_role: Optional[str] = Header(None)):
     check_role(x_role, ["user", "admin"])
     user = find_user(user_id)
-    changes = body.model_dump(exclude_unset=True)
+    changes = {k: v for k, v in body.model_dump(exclude_unset=True).items() if v is not None}  # only fields the client sent, with None values ignored
     new_email = changes.get("email", user["email"])
     if any(u["id"] != user_id and u["email"].lower() == new_email.lower() for u in users):
         raise HTTPException(status_code=409, detail="This email is already registered")
@@ -291,10 +300,12 @@ def delete_user(user_id: int, x_role: Optional[str] = Header(None)):
     save_data(WATCH_FILE, watchlist)
     save_data(USERS_FILE, users)
     return Response(status_code=204)
-############# NEE ###############
 
-#make it so that a user can add movies via title+year as well since that's unique
-# =ENDPOINT 10 START
+@app.get("/watchlist", response_model=list[WatchOut])
+def get_watchlists(user_id: Optional[int] = None, movie_id: Optional[int] = None, x_role: Optional[str] = Header(None)):
+  check_role(x_role,["admin"])
+  todo()
+
 @app.post("/watchlist", response_model=WatchOut, status_code=201)
 def add_to_watchlist(body: WatchIn, x_role: Optional[str] = Header(None)):
     check_role(x_role, ["user", "admin"])
@@ -321,10 +332,13 @@ def add_to_watchlist(body: WatchIn, x_role: Optional[str] = Header(None)):
     watchlist.append(item)
     save_data(WATCH_FILE, watchlist)
     return item
-#  ENDPOINT 10 ENDS
 
+#delete all instances of watchlist with this movie
+@app.delete("/watchlist/movie/{movie_id}", status_code=204)
+def remove_movie_from_watchlist(movie_id: int, x_role: Optional[str] = Header(None)):
+    check_role(x_role, ["admin"])
+    todo()
 
-#  ENDPOINT 11 START
 @app.delete("/watchlist/{item_id}", status_code=204)
 def remove_from_watchlist(item_id: int, x_role: Optional[str] = Header(None)):
     check_role(x_role, ["user", "admin"])
@@ -332,8 +346,6 @@ def remove_from_watchlist(item_id: int, x_role: Optional[str] = Header(None)):
     watchlist.remove(item)
     save_data(WATCH_FILE, watchlist)
     return Response(status_code=204)
-#  ENDPOINT 11 END
-
 
 # ---------- Report ----------
 @app.get("/stats")
