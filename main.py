@@ -67,7 +67,7 @@ def load_data(path, starter):
 
 movies = load_data(MOVIES_FILE, STARTER_MOVIES)
 users = load_data(USERS_FILE, STARTER_USERS)
-watchlist = load_data(WATCH_FILE, STARTER_WATCHLIST)      # items: {id, user_id, movie_id}
+watchlist = load_data(WATCH_FILE, STARTER_WATCHLIST)      #items: {id, user_id, movie_id}
 
 # ============================================================
 # 3 · MODELS  (In = callers send, Out = our reply)
@@ -337,7 +337,10 @@ def add_to_watchlist(body: WatchIn, x_role: Optional[str] = Header(None)):
 @app.delete("/watchlist/movie/{movie_id}", status_code=204)
 def remove_movie_from_watchlist(movie_id: int, x_role: Optional[str] = Header(None)):
     check_role(x_role, ["admin"])
-    todo()
+    movie = find_movie(movie_id)
+    watchlist[:] = [w for w in watchlist if w["movie_id"]!=movie_id]
+    save_data(WATCH_FILE, watchlist)
+    return Response(status_code=204)
 
 @app.delete("/watchlist/{item_id}", status_code=204)
 def remove_from_watchlist(item_id: int, x_role: Optional[str] = Header(None)):
