@@ -11,10 +11,10 @@ from typing import Optional
 from fastapi import FastAPI, Header, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Movie Catalogue & Recommender")
+app = FastAPI(title="Movie Catalogue")
 
 # ============================================================
-# 1 · SETTINGS 
+# 1 · SETTINGS
 # ============================================================
 MAX_WATCHLIST = 5          # a user can keep at most 5 movies on the watchlist
 VALID_ROLES = ("admin", "user")
@@ -151,9 +151,6 @@ def find_watch_item(item_id):
             return w
     raise HTTPException(status_code=404, detail="Watchlist item not found")
 
-def todo():
-    pass
-
 # ============================================================
 # 5 · ENDPOINTS
 # ============================================================
@@ -199,7 +196,7 @@ def add_movie(body: MovieIn, x_role: Optional[str] = Header(None)):
     for m in movies:
         if m["title"].lower() == body.title.lower() and m["year"] == body.year: #checking unique title and release date pair, ex Dune(1984) and Dune(2021)
             raise HTTPException(status_code=409, detail="This movie already exists") #raising 409 since duplicate is found
-    
+
     movie = {"id": next_id(movies)} #assigning id
     movie.update(body.model_dump()) #updating the movie object with the data from the request body
     movies.append(movie)
@@ -303,8 +300,15 @@ def delete_user(user_id: int, x_role: Optional[str] = Header(None)):
 
 @app.get("/watchlist", response_model=list[WatchOut])
 def get_watchlists(user_id: Optional[int] = None, movie_id: Optional[int] = None, x_role: Optional[str] = Header(None)):
-  check_role(x_role,["admin"])
-  todo()
+    check_role(x_role,["admin"])
+    result = []
+    for i in watchlist:
+        if user_id is not None and i["user_id"] != user_id:
+            continue
+        if movie_id is not None and i["movie_id"] != movie_id:
+            continue
+        result.append(i)
+    return result
 
 @app.post("/watchlist", response_model=WatchOut, status_code=201)
 def add_to_watchlist(body: WatchIn, x_role: Optional[str] = Header(None)):
@@ -332,6 +336,7 @@ def add_to_watchlist(body: WatchIn, x_role: Optional[str] = Header(None)):
     watchlist.append(item)
     save_data(WATCH_FILE, watchlist)
     return item
+
 
 #delete all instances of watchlist with this movie
 @app.delete("/watchlist/movie/{movie_id}", status_code=204)
