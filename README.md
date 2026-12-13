@@ -16,7 +16,7 @@ No header or an unknown role gives 401; a known role that is not allowed gives 4
 `GET /health` needs no role.
 The role header is a placeholder for real login/security, so it is not secure on its own.
 
-## Endpoints (15 in total)
+## Endpoints (17 in total)
 | Method | Path | Role | Notes |
 |---|---|---|---|
 | GET | `/health` | | server check |
@@ -51,7 +51,7 @@ Broken rules give 409; invalid input gives 422; missing items give 404.
 2. In /docs, try the happy path (add a user, add movies to their watchlist, view stats),
    then try to break each rule above and check you get the right error code.
 3. Or run the automatic checks (needs a clean start): `python check_movie_catalogue.py`
-   (optional argument: server URL, e.g. `python check_judge.py http://127.0.0.1:8010`)
+   (optional argument: server URL, e.g. `python check_movie_catalogue.py http://127.0.0.1:8010`)
 4. Restart test by hand: stop the server, start it, check `GET /movies` and `GET /users/1/watchlist` still show your data.
 
 ## Files
