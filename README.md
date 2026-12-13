@@ -38,13 +38,12 @@ The role header is a placeholder for real login/security, so it is not secure on
 | GET | `/stats` | admin | totals, movies per genre, average rating, most watchlisted movie |
 
 ## Rules
-A user keeps at most 5 movies on their watchlist. 
-The same movie cannot be on one user's watchlist twice.
-No two movies with the same title and year (title is case-insensitive). 
-No two users with the same email.
-No deleting a movie that is on any watchlist. 
-Broken rules give 409; invalid input gives 422; missing items give 404.
-(Constants at the top of `main.py`.)
+- A user keeps at most 5 movies on their watchlist.
+- The same movie cannot be on one user's watchlist twice.
+- No two movies with the same title and year (title is case-insensitive).
+- No two users with the same email.
+- No deleting a movie that is on any watchlist.
+- Broken rules give 409; invalid input gives 422; missing items give 404.
 
 ## Testing
 1. Clean start (see above).
