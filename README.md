@@ -1,7 +1,6 @@
 # Movie Catalogue API
 
-A small Python API project: a movie catalogue, users, watchlists, two roles (admin and user),
-rules (watchlist limit, no duplicates) and data saved in JSON files.
+A small Python API project: a movie catalogue, users, watchlists, two roles (admin and user), and data saved in JSON files.
 
 ## Run
     pip install -r requirements.txt
@@ -51,7 +50,7 @@ Broken rules give 409; invalid input gives 422; missing items give 404.
 1. Clean start (see above).
 2. In /docs, try the happy path (add a user, add movies to their watchlist, view stats),
    then try to break each rule above and check you get the right error code.
-3. Or run the automatic checks (needs a clean start): `python check_judge.py`
+3. Or run the automatic checks (needs a clean start): `python check_movie_catalogue.py`
    (optional argument: server URL, e.g. `python check_judge.py http://127.0.0.1:8010`)
 4. Restart test by hand: stop the server, start it, check `GET /movies` and `GET /users/1/watchlist` still show your data.
 
