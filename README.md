@@ -56,4 +56,4 @@ The role header is a placeholder for real login/security, so it is not secure on
 ## Files
 - `main.py` - the whole API, five sections: settings, storage, models, helpers, endpoints
 - `check_movie_catalogue.py` - automatic test checklist
-- `requirements.txt`, `.gitignore`
+- `requirements.txt`
