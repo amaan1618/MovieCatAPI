@@ -8,7 +8,7 @@ A small Python API project: a movie catalogue, users, watchlists, two roles (adm
 Open http://127.0.0.1:8000/docs
 
 The first start creates `movies.json`, `users.json` and `watchlist.json` next to `main.py`.
-**Clean start:** stop the server, delete those three files, start the server.
+- **Clean start:** stop the server, delete those three files, start the server.
 
 ## Roles
 Send a header `X-Role: admin` or `X-Role: user` (in /docs, type it into the `x-role` box).
