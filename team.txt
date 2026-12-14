@@ -1,6 +1,6 @@
 FULLSTACK
-Yuvan Kalra BE2026031
-Uttkarsh Kaushik BA2026078
-Samyak Dang BA2026055
-Rahil Mahamwal BA2026047
 Amaan Akhtar IE2026008
+Rahil Mahamwal BA2026047
+Samyak Dang BA2026055
+Uttkarsh Kaushik BA2026078
+Yuvan Kalra BE2026031
